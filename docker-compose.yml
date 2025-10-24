@@ -1,0 +1,31 @@
+services:
+  mayzel-shop:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mayzel-shop
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules # biar node_modules tetap pakai dari container
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/mayzel-shop
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mayzel-shop
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  pgdata:
